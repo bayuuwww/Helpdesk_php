@@ -3,8 +3,16 @@ include 'koneksi.php';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $nama = htmlspecialchars($_POST['nama'] ?? '');
     $laporan = htmlspecialchars($_POST['laporan'] ?? '');
+    
+    // Query dengan variabel koneksi yang benar dan format SQL yang tepat
+    $query = "INSERT INTO pengaduan (nama, laporan) VALUES ('$nama', '$laporan')";
+    if (mysqli_query($koneksi, $query)) {
+        echo "<div style='color:green;'><b>Sukses!</b> laporan berhasil disimpan di database</div><hr>";
+    } else {
+        echo "Error: " . mysqli_error($koneksi);
+    }
 
-    echo "<div style='color:green'><b>sukses</b> <b>laporan dari $nama</b> telah diterima <i>$laporan</i></div><hr>";
+    echo "<div style='color:green'><b>Sukses</b> laporan dari $nama telah diterima <i>$laporan</i></div><hr>";
 }
 ?>
 
