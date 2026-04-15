@@ -65,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <td><?php echo $no++; ?></td>
                     <td><?php echo htmlspecialchars($row['nama']); ?></td>
                     <td><?php echo htmlspecialchars($row['laporan']); ?></td>
-                    <td><a href="hapus.php?id=<?php echo $row['id']; ?>" onclick="return confirm('Yakin ingin menghapus laporan ini?')">Hapus</a></td>
+                    <td><a href="hapus.php?id=<?php echo $row['id']; ?>" onclick="return confirm('Yakin ingin menghapus laporan ini?')">Hapus</a>
+                    <a href="edit.php?id=<?php echo $row['id']; ?>">Edit</a></td>
                 </tr>
             <?php 
                 } 
